@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React Test</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      // Test if basic module loading works
+      console.log('✅ Script loaded');
+      
+      // Test if root element exists
+      const root = document.getElementById('root');
+      if (root) {
+        console.log('✅ Root element found');
+        root.innerHTML = '<h1 style="color: white; padding: 20px;">✅ HTML is working! If you see this, the issue is with React or imports.</h1>';
+      } else {
+        console.error('❌ Root element not found');
+      }
+      
+      // Try to import React to see if that's the issue
+      try {
+        import('react').then(() => {
+          console.log('✅ React imported successfully');
+        }).catch(err => {
+          console.error('❌ React import failed:', err);
+        });
+      } catch (err) {
+        console.error('❌ Import statement failed:', err);
+      }
+    </script>
+  </body>
+</html>
